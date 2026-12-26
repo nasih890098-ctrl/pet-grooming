@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suds &amp; Snouts Grooming Spa (sample site)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123b4a;--sky:#d5eff3;--foam:#f5fbfc;--sun:#ffd34e;--coral:#ff7a66;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Nunito Sans",sans-serif;color:var(--ink);background:var(--foam);overflow-x:hidden}
+h1,h2,h3,.logo,.big{font-family:Fredoka,sans-serif;line-height:1.1;margin:0 0 14px}
+h1{font-size:clamp(2.7rem,8vw,5rem)}h2{font-size:2.1rem}
+a{color:inherit}[hidden]{display:none!important}
+.note{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:5px 12px}
+nav{position:sticky;top:0;z-index:3;background:#fffffff0;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:10px 5%;box-shadow:0 2px 12px #123b4a18}
+.logo{margin:0 auto 0 0;font-size:1.3rem}
+nav a{text-decoration:none;padding:5px 12px;border-radius:30px;font-weight:700;transition:.2s}
+nav a:hover,nav a[aria-current]{background:var(--sky)}
+section{padding:52px 5%;max-width:1050px;margin:auto}
+.page{display:none}.page.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.hero{background:linear-gradient(135deg,var(--sky),#fff3c4);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center;gap:20px;padding:56px 7%;border-radius:0 0 48px 48px;position:relative;overflow:hidden}
+.hero svg{width:100%;max-width:400px;margin:auto;position:relative;animation:bob 3s ease-in-out infinite alternate}
+.hero>div{position:relative}
+@keyframes bob{to{transform:translateY(-14px) rotate(2deg)}}
+.bubble{position:absolute;bottom:-60px;border-radius:50%;background:#ffffffaa;border:2px solid #fff;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-800px)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--sun);color:var(--ink);font:700 1rem "Nunito Sans",sans-serif;padding:12px 24px;border-radius:40px;text-decoration:none;box-shadow:0 4px 0 var(--ink);transition:.15s;margin:6px 6px 6px 0}
+.btn:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 8px 24px #123b4a12;transition:transform .25s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card svg{width:100%;background:var(--sky);border-radius:18px}
+.big{font-size:2.4rem;display:block}
+.js .reveal{opacity:0;transform:translateY(40px);transition:.7s}.js .reveal.seen{opacity:1;transform:none}
+.compare{position:relative;max-width:440px;margin:auto;background:var(--sky);border-radius:28px;overflow:hidden}
+.compare svg{display:block;width:100%}
+#after{position:absolute;inset:0;background:#fff3c4;clip-path:inset(0 0 0 50%)}
+input[type=range]{width:100%;accent-color:var(--coral)}
+label{display:block;font-weight:700;margin-bottom:12px}
+select,input:not([type=range]):not([type=checkbox]),textarea{display:block;width:100%;font:inherit;padding:10px;border:2px solid var(--sky);border-radius:12px;background:#fff;color:var(--ink)}
+fieldset{border:0;padding:0;margin:0}
+.total{background:var(--ink);color:#fff;border-radius:26px;padding:28px;align-self:start}
+.total .big{color:var(--sun);font-size:4rem}
+progress{width:100%;accent-color:var(--coral)}
+details{background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}
+footer{background:var(--ink);color:#fff;text-align:center;padding:32px 5% 90px;margin-top:40px}
+.float{position:fixed;right:16px;bottom:16px;z-index:4}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bubble{display:none}}
+</style>
+</head>
+<body>
+<div class="note">Sample site. Business, prices and contact details are made up. Pictures are illustrations.</div>
+<nav>
+<p class="logo">🐾 Suds &amp; Snouts</p>
+<a href="#home">Home</a><a href="#prices">Prices</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a><a href="#book">Book</a>
+</nav>
+<main>
+
+<div class="page" id="home">
+<div class="hero" id="hero">
+<div><p id="open"></p><h1>Muddy in. Marvellous out.</h1><p>A gentle grooming spa for dogs in Hickory, North Carolina.</p><a class="btn" href="#book">Book a visit</a><a class="btn" href="#prices">See my price</a></div>
+<div data-dog="#d9984f,floppy,0,1"></div>
+</div>
+<section class="reveal">
+<h2>Drag to see the difference</h2>
+<p>An illustration of a scruffy coat before and after grooming.</p>
+<div class="compare"><div data-dog="#a9866a,floppy,1,0"></div><div id="after" data-dog="#d9a066,floppy,0,1"></div></div>
+<input type="range" id="slide" value="50" aria-label="Compare before and after">
+</section>
+<section>
+<h2>Spa packages</h2>
+<div class="grid">
+<div class="card reveal"><h3>Fresh Pup</h3><span class="big">$40+</span><p>Bath, blow-dry, brush and ear wipe.</p></div>
+<div class="card reveal"><h3>Full Fluff</h3><span class="big">$65+</span><p>Everything in Fresh Pup, plus haircut and nail trim.</p></div>
+<div class="card reveal"><h3>First Visit</h3><span class="big">$45+</span><p>A slow introduction for puppies, with breaks and treats you approve.</p></div>
+</div>
+</section>
+</div>
+
+<div class="page" id="prices">
+<section>
+<h2>Build your dog’s spa day</h2>
+<div class="grid">
+<div id="calc">
+<label>Service<select id="svc"><option value="40">Fresh Pup</option><option value="65">Full Fluff</option><option value="45">First Visit</option></select></label>
+<label>Size<select id="size"><option value="0">Small, under 25 lb</option><option value="10">Medium, 25 to 50 lb</option><option value="25">Large, 51 to 90 lb</option><option value="45">Giant, over 90 lb</option></select></label>
+<label><input type="checkbox" value="12"> Teeth brushing, $12</label>
+<label><input type="checkbox" value="15"> De-shedding, $15</label>
+<label><input type="checkbox" value="8"> Paw balm, $8</label>
+</div>
+<div class="total">Estimated from<span class="big" id="price" aria-live="polite">$40</span>We confirm the price after meeting your dog.<br><a class="btn" href="#book">Book this</a></div>
+</div>
+</section>
+</div>
+
+<div class="page" id="gallery">
+<section>
+<h2>Meet the fresh faces</h2>
+<p>Sample illustrations. A real site shows your own clients, with their owners’ permission.</p>
+<div id="filters"><button class="btn" data-f="all">All</button><button class="btn" data-f="Bath">Baths</button><button class="btn" data-f="Haircut">Haircuts</button><button class="btn" data-f="Puppy">Puppies</button></div>
+<div class="grid" id="dogs"></div>
+</section>
+</div>
+
+<div class="page" id="visit">
+<section>
+<h2>Your visit, step by step</h2>
+<div class="grid">
+<div class="card reveal"><span class="big">1</span>Tell us about your dog’s coat, health and worries.</div>
+<div class="card reveal"><span class="big">2</span>Bring proof of rabies vaccination.</div>
+<div class="card reveal"><span class="big">3</span>Agree on the style with your groomer.</div>
+<div class="card reveal"><span class="big">4</span>Pick up when we message you.</div>
+</div>
+<h2 style="margin-top:36px">Common questions</h2>
+<details><summary>My dog is nervous. What happens?</summary><p>We go slowly and pause when needed. We’ll call you if it’s better to stop.</p></details>
+<details><summary>Can you save a matted coat?</summary><p>Sometimes. Severe mats may need a short clip for comfort.</p></details>
+<details><summary>How often should we come?</summary><p>Often every 4 to 8 weeks, depending on the coat.</p></details>
+</section>
+</div>
+
+<div class="page" id="book">
+<section style="max-width:620px">
+<h2>Request a visit</h2>
+<progress id="bar" max="3" value="1" aria-label="Booking progress"></progress>
+<form id="form">
+<fieldset><label>Dog’s name<input id="dog" required></label><label>Breed<input id="breed" required></label></fieldset>
+<fieldset hidden><label>Preferred day<input id="day" type="date" required></label><label>Time<select id="time"><option>Morning</option><option>Afternoon</option></select></label></fieldset>
+<fieldset hidden><label>Your name<input id="you" required></label><label>Anything we should know?<textarea id="info" rows="3"></textarea></label></fieldset>
+<button type="button" class="btn" id="back" hidden>Back</button><button class="btn" id="next">Next</button>
+</form>
+<div id="out" hidden><p>Your email app should open. If not, copy this to hello@example.com. Your visit isn’t booked until we reply.</p><textarea id="msg" rows="6" readonly aria-label="Booking message"></textarea></div>
+</section>
+</div>
+</main>
+<footer>Tuesday to Saturday, 9 am to 5 pm<br>Hickory, NC (sample address) · hello@example.com</footer>
+<a class="btn float" href="#book">🐶 Book</a>
+
+<script>
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id), all=s=>document.querySelectorAll(s);
+function dog(c,ear,messy,bow){
+  const e=ear==='floppy'
+    ?`<ellipse cx="48" cy="100" rx="21" ry="44" transform="rotate(22 48 100)" fill="#7a4a2b"/><ellipse cx="152" cy="100" rx="21" ry="44" transform="rotate(-22 152 100)" fill="#7a4a2b"/>`
+    :`<path d="M52 75 56 18 96 46ZM148 75 144 18 104 46Z" fill="${c}"/>`;
+  let fur='';
+  if(+messy)for(let i=0;i<34;i++){const a=i*.185*Math.PI*2/1.15,x=100+50*Math.cos(a),y=90+50*Math.sin(a);fur+=`<path d="M${x} ${y}l${18*Math.cos(a+.5)} ${18*Math.sin(a+.5)}" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`}
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Illustration of a ${+messy?'scruffy':'groomed'} dog"><ellipse cx="100" cy="174" rx="56" ry="42" fill="${c}"/>${e}<circle cx="100" cy="90" r="52" fill="${c}"/>${fur}<ellipse cx="100" cy="112" rx="30" ry="22" fill="#fff6e8"/><ellipse cx="100" cy="102" rx="11" ry="8" fill="#222"/><circle class="eye" cx="80" cy="82" r="7" fill="#222"/><circle class="eye" cx="120" cy="82" r="7" fill="#222"/><path d="M87 118q13 9 26 0" stroke="#222" stroke-width="3" fill="none"/>${+messy?'<circle cx="70" cy="125" r="8" fill="#5b4636"/><circle cx="125" cy="60" r="6" fill="#5b4636"/>':'<path d="M93 123q7 18 14 0z" fill="#ff7a66"/>'}${+bow?'<path d="M100 146 74 133v27ZM100 146l26-13v27Z" fill="#ff7a66"/><circle cx="100" cy="146" r="7" fill="#123b4a"/>':''}</svg>`;
+}
+all('[data-dog]').forEach(d=>d.innerHTML=dog(...d.dataset.dog.split(',')));
+$('dogs').innerHTML=[['Biscuit','#e0a458','floppy','Bath'],['Luna','#cfd6da','pointy','Haircut'],['Mochi','#f3ddc0','floppy','Puppy'],['Bruno','#8a5a3b','pointy','Bath'],['Daisy','#f1c27d','floppy','Haircut'],['Pip','#b9a48f','pointy','Puppy']].map(([n,c,e,t])=>`<div class="card" data-t="${t}">${dog(c,e,0,1)}<h3>${n}</h3>${t}</div>`).join('');
+all('#filters button').forEach(b=>b.onclick=()=>all('#dogs .card').forEach(c=>c.hidden=b.dataset.f!=='all'&&c.dataset.t!==b.dataset.f));
+for(let i=0;i<14;i++){const b=document.createElement('span'),s=12+Math.random()*40;b.className='bubble';b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;$('hero').append(b)}
+$('slide').oninput=e=>$('after').style.clipPath=`inset(0 0 0 ${e.target.value}%)`;
+function calc(){
+  let t=+$('svc').value+ +$('size').value;
+  all('#calc input:checked').forEach(c=>t+=+c.value);
+  $('price').textContent='$'+t;
+  $('price').animate?.([{transform:'scale(1.15)'},{transform:'scale(1)'}],250);
+}
+$('calc').onchange=calc;
+let step=0;const sets=all('#form fieldset');
+function show(){sets.forEach((s,i)=>s.hidden=i!==step);$('back').hidden=!step;$('next').textContent=step===2?'Write my booking email':'Next';$('bar').value=step+1}
+$('back').onclick=()=>{step--;show()};
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  if(![...sets[step].querySelectorAll('input,textarea')].every(i=>i.reportValidity()))return;
+  if(step<2){step++;show();return}
+  const m=`Hi, I'm ${$('you').value}. I'd like to book ${$('dog').value} (${$('breed').value}) on ${$('day').value}, ${$('time').value.toLowerCase()}. ${$('info').value}`;
+  $('msg').value=m;$('out').hidden=false;
+  location.href='mailto:hello@example.com?subject=Booking%20request&body='+encodeURIComponent(m);
+};
+$('form').noValidate=true;
+const now=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+$('open').textContent=!['Sun','Mon'].includes(now.weekday)&&now.hour>=9&&now.hour<17?'🟢 Open now':'🌙 Closed now. Send a request any time.';
+const seen=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('seen')));
+all('.reveal').forEach(r=>seen.observe(r));
+function route(){
+  let p=location.hash.slice(1);
+  if(!['home','prices','gallery','visit','book'].includes(p))p='home';
+  all('.page').forEach(e=>e.classList.toggle('on',e.id===p));
+  all('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
