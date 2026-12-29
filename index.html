@@ -51,10 +51,21 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:32px 5% 90px;m
 .float{position:fixed;right:16px;bottom:16px;z-index:4}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bubble{display:none}}
+#prog{position:fixed;top:0;left:0;height:5px;background:var(--coral);z-index:9;width:0}
+.ticker{overflow:hidden;background:var(--sun);white-space:nowrap;font-weight:700;padding:10px 0}
+.ticker span{display:inline-block;animation:slide 18s linear infinite}@keyframes slide{to{transform:translateX(-50%)}}
+.paw{position:fixed;pointer-events:none;z-index:8;animation:fade 1s forwards}@keyframes fade{to{opacity:0;transform:scale(.4) translateY(20px)}}
+#wash{position:relative;max-width:360px;margin:auto;touch-action:none;cursor:grab;background:var(--sky);border-radius:28px}
+#wash svg{display:block;width:100%}
+.mud{position:absolute;width:13%;aspect-ratio:1;border-radius:45% 55% 40% 60%;background:#6b4a32;transition:.4s}
+.mud.gone{opacity:0;transform:scale(2.2);background:#fff}
+.stamps button{font-size:1.8rem;width:58px;height:58px;margin:4px;border-radius:50%;border:2px dashed var(--ink);background:#fff;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="note">Sample site. Business, prices and contact details are made up. Pictures are illustrations.</div>
+<div id="prog"></div>
+<div class="ticker" aria-hidden="true"><span>🛁 Baths ✂️ Haircuts 🐶 Puppy visits 🐾 Nail trims &nbsp; 🛁 Baths ✂️ Haircuts 🐶 Puppy visits 🐾 Nail trims &nbsp; 🛁 Baths ✂️ Haircuts 🐶 Puppy visits 🐾 Nail trims &nbsp; 🛁 Baths ✂️ Haircuts 🐶 Puppy visits 🐾 Nail trims &nbsp; 🛁 Baths ✂️ Haircuts 🐶 Puppy visits 🐾 Nail trims &nbsp; 🛁 Baths ✂️ Haircuts 🐶 Puppy visits 🐾 Nail trims &nbsp; 🛁 Baths ✂️ Haircuts 🐶 Puppy visits 🐾 Nail trims &nbsp; 🛁 Baths ✂️ Haircuts 🐶 Puppy visits 🐾 Nail trims &nbsp; </span></div>
 <nav>
 <p class="logo">🐾 Suds &amp; Snouts</p>
 <a href="#home">Home</a><a href="#prices">Prices</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a><a href="#book">Book</a>
@@ -79,6 +90,22 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:32px 5% 90px;m
 <div class="card reveal"><h3>Full Fluff</h3><span class="big">$65+</span><p>Everything in Fresh Pup, plus haircut and nail trim.</p></div>
 <div class="card reveal"><h3>First Visit</h3><span class="big">$45+</span><p>A slow introduction for puppies, with breaks and treats you approve.</p></div>
 </div>
+</section>
+<section class="reveal" style="text-align:center">
+<h2>Give Biscuit a bath</h2><p>Rub the mud off with your mouse or finger.</p>
+<div id="wash"></div><p id="washmsg" aria-live="polite"></p>
+<button class="btn" id="again">Muddy him again</button><button class="btn" id="rinse">Rinse all</button>
+</section>
+<section class="reveal">
+<h2>Which spa day fits your dog?</h2>
+<div class="grid" id="quiz">
+<label>Coat<select id="q1"><option value="s">Short</option><option value="l">Long or curly</option></select></label>
+<label>Been groomed before?<select id="q2"><option value="y">Yes</option><option value="n">No</option></select></label>
+</div><p class="big" id="pick" aria-live="polite"></p><a class="btn" href="#prices">Price it</a>
+</section>
+<section class="reveal stamps" style="text-align:center">
+<h2>Paw loyalty card</h2><p>Sample offer: the sixth visit gets a free nail trim. Tap to try it.</p>
+<div id="stamps"></div>
 </section>
 </div>
 
@@ -187,6 +214,23 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function paw(x,y,t='🐾'){const s=document.createElement('span');s.className='paw';s.textContent=t;s.style.left=x+'px';s.style.top=y+'px';document.body.append(s);setTimeout(()=>s.remove(),1000)}
+let last=0;addEventListener('pointermove',e=>{if(!still&&Date.now()-last>130){last=Date.now();paw(e.clientX+8,e.clientY+8)}});
+addEventListener('scroll',()=>$('prog').style.width=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*100+'%');
+function muddy(){
+  $('wash').innerHTML=dog('#d9984f','floppy',0,0)+[[30,30],[58,24],[40,52],[63,50],[25,70],[50,75],[68,72],[46,38]].map(([x,y])=>`<i class="mud" style="left:${x}%;top:${y}%"></i>`).join('');
+  $('washmsg').textContent='';
+}
+function clean(m){m.classList.add('gone');if(!$('wash').querySelector('.mud:not(.gone)'))$('washmsg').textContent='✨ Squeaky clean! ✨'}
+function scrub(e){const m=document.elementFromPoint(e.clientX,e.clientY);if(m?.classList.contains('mud'))clean(m)}
+$('wash').onpointermove=$('wash').onpointerdown=scrub;
+$('again').onclick=muddy;$('rinse').onclick=()=>all('.mud').forEach(clean);muddy();
+function quiz(){$('pick').textContent=$('q2').value==='n'?'Try: First Visit':$('q1').value==='l'?'Try: Full Fluff':'Try: Fresh Pup'}
+$('q1').onchange=$('q2').onchange=quiz;quiz();
+for(let i=1;i<7;i++){const b=document.createElement('button');b.textContent=i===6?'🎁':i;b.setAttribute('aria-label','Visit '+i);b.onclick=()=>b.textContent='🐾';$('stamps').append(b)}
+$('form').addEventListener('submit',()=>{if(!$('out').hidden&&!still)for(let i=0;i<30;i++)paw(Math.random()*innerWidth,Math.random()*innerHeight,['🎉','🐾','🦴'][i%3])});
 </script>
 </body>
 </html>
